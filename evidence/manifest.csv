@@ -1,0 +1,107 @@
+ID,Kind,Timestamp IST,Environment,Evidence file,Redaction,Candidate reviewed
+TC-01,screenshot,2026-12-05T10:20:26.704000+05:30,Chromium on Windows,evidence/PW-01/TC-01-public-sections.png,Synthetic test inputs,Pending
+TC-02,screenshot,2026-12-05T10:20:34.784000+05:30,Chromium on Windows,evidence/PW-01/TC-02-mobile-form.png,Synthetic test inputs,Pending
+TC-26,screenshot,2026-12-05T10:20:44.502000+05:30,Chromium on Windows,evidence/PW-01/TC-26-validation.png,Synthetic test inputs,Pending
+WEB-01,capture,2026-12-05T10:17:08.352000+05:30,Chromium public homepage,evidence/WEB-01/observation.json,Runtime secrets excluded,Pending
+WEB-01,capture,2026-12-05T10:17:08.352000+05:30,Chromium public homepage,evidence/WEB-01/home.png,Runtime secrets excluded,Pending
+API-01,capture,2026-12-05T10:24:58.658000+05:30,Newman on Windows,evidence/API-01/run.json,Runtime secrets excluded,Pending
+API-02,capture,2026-12-05T10:40:14.789000+05:30,"Newman on Windows, independent price comparison",evidence/API-02/run.json,Runtime secrets excluded,Pending
+API-01-INITIAL,capture,2026-12-05T10:23:20.589000+05:30,Newman initial run,evidence/API-01/initial-run.json,Runtime secrets excluded,Pending
+API-DOC,capture,2026-12-05T10:28:07.324000+05:30,Chromium API docs,evidence/API-01/documentation.json,Runtime secrets excluded,Pending
+SQL-01,capture,2026-12-05T10:23:14.813000+05:30,DB Fiddle PostgreSQL 16.11,evidence/SQL-01/results.json,Runtime secrets excluded,Pending
+WEB-02,capture,2026-12-05T10:27:20.828000+05:30,Chromium and Newman,evidence/WEB-02/comparison.json,Runtime secrets excluded,Pending
+WEB-02,capture,2026-12-05T10:27:20.828000+05:30,Chromium and Newman,evidence/WEB-02/confirmation.png,Runtime secrets excluded,Pending
+EDGE-01,.png,2026-12-05T10:54:48+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/02-quote.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.png,2026-12-05T10:55:27+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/03-empty.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.png,2026-12-05T10:55:41+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/04-reservation.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.png,2026-12-05T10:55:51+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/05-confirmation.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.png,2026-12-05T10:56:04+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/06-same-day.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.png,2026-12-05T10:56:27+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/07-reversed.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.png,2026-12-05T10:57:22+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/admin-validation.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.png,2026-12-05T11:00:56+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/availability.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.png,2026-12-05T10:54:30+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/cards.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.jsonl,2026-12-05T11:00:10+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/console.jsonl,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.png,2026-12-05T10:59:36+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/contact-ack.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.jsonl,2026-12-05T11:00:55+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/network.jsonl,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.jsonl,2026-12-05T11:00:57+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/observations.jsonl,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.png,2026-12-05T10:58:59+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/owner-booking.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.png,2026-12-05T10:59:01+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/owner-room.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.png,2026-12-05T10:59:37+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/owner-subject.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.png,2026-12-05T11:00:09+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/read-message.png,Guest trace ends before login; scoped owner captures,Pending
+EDGE-01,.jsonl,2026-12-05T11:01:13+05:30,AI-headed Microsoft Edge on Windows,evidence/EDGE-GUEST/1796448251359/session.jsonl,Guest trace ends before login; scoped owner captures,Pending
+API-03,.json,2026-12-05T11:13:08.604562+05:30,AI execution; file modification time,evidence/API-03/run.json,Local evidence,Pending
+edge-audit,.json,2026-12-05T11:11:15.291039+05:30,AI execution; file modification time,evidence/automation/edge-audit/results.json,Local evidence,Pending
+edge-correction,.json,2026-12-05T11:12:28.400232+05:30,AI execution; file modification time,evidence/automation/edge-correction/results.json,Local evidence,Pending
+edge-menu-correction,.json,2026-12-05T15:54:22.155568+05:30,AI execution; file modification time,evidence/automation/edge-menu-correction/results.json,Local evidence,Pending
+edge-navigation,.json,2026-12-05T15:53:26.715821+05:30,AI execution; file modification time,evidence/automation/edge-navigation/results.json,Local evidence,Pending
+1796465931055,.jsonl,2026-12-05T15:50:55.287026+05:30,AI execution; file modification time,evidence/exploratory/admin-edit/1796465931055/console.jsonl,Local evidence,Pending
+1796465931055,.jsonl,2026-12-05T15:51:14.804137+05:30,AI execution; file modification time,evidence/exploratory/admin-edit/1796465931055/network.jsonl,Local evidence,Pending
+1796465931055,.jsonl,2026-12-05T15:51:14.832342+05:30,AI execution; file modification time,evidence/exploratory/admin-edit/1796465931055/observations.jsonl,Local evidence,Pending
+1796465931055,.png,2026-12-05T15:51:14.106901+05:30,AI execution; file modification time,evidence/exploratory/admin-edit/1796465931055/owner-price.png,Local evidence,Pending
+1796465931055,.png,2026-12-05T15:51:03.121233+05:30,AI execution; file modification time,evidence/exploratory/admin-edit/1796465931055/public-updated-quote.png,Local evidence,Pending
+1796465931055,.jsonl,2026-12-05T15:51:14.834344+05:30,AI execution; file modification time,evidence/exploratory/admin-edit/1796465931055/session.jsonl,Local evidence,Pending
+1796449298861,.png,2026-12-05T11:11:47.233233+05:30,AI execution; file modification time,evidence/exploratory/guest-inspection/1796449298861/interrupted.png,Local evidence,Pending
+1796449298861,.jsonl,2026-12-05T11:11:47.958286+05:30,AI execution; file modification time,evidence/exploratory/guest-inspection/1796449298861/observations.jsonl,Local evidence,Pending
+1796449350519,.png,2026-12-05T11:12:38.803142+05:30,AI execution; file modification time,evidence/exploratory/guest-inspection/1796449350519/interrupted.png,Local evidence,Pending
+1796449350519,.jsonl,2026-12-05T11:12:40.894857+05:30,AI execution; file modification time,evidence/exploratory/guest-inspection/1796449350519/observations.jsonl,Local evidence,Pending
+1796467076887,.png,2026-12-05T16:08:33.416709+05:30,AI execution; file modification time,evidence/exploratory/stay-boundaries/1796467076887/A.png,Local evidence,Pending
+1796467076887,.png,2026-12-05T16:08:47.670486+05:30,AI execution; file modification time,evidence/exploratory/stay-boundaries/1796467076887/B.png,Local evidence,Pending
+1796467076887,.png,2026-12-05T16:08:57.448847+05:30,AI execution; file modification time,evidence/exploratory/stay-boundaries/1796467076887/C.png,Local evidence,Pending
+1796467076887,.jsonl,2026-12-05T16:09:19.760754+05:30,AI execution; file modification time,evidence/exploratory/stay-boundaries/1796467076887/console.jsonl,Local evidence,Pending
+1796467076887,.jsonl,2026-12-05T16:09:26.104209+05:30,AI execution; file modification time,evidence/exploratory/stay-boundaries/1796467076887/network.jsonl,Local evidence,Pending
+1796467076887,.jsonl,2026-12-05T16:09:26.109209+05:30,AI execution; file modification time,evidence/exploratory/stay-boundaries/1796467076887/observations.jsonl,Local evidence,Pending
+1796467076887,.png,2026-12-05T16:09:20.479886+05:30,AI execution; file modification time,evidence/exploratory/stay-boundaries/1796467076887/owner-A.png,Local evidence,Pending
+1796467076887,.png,2026-12-05T16:09:21.454793+05:30,AI execution; file modification time,evidence/exploratory/stay-boundaries/1796467076887/owner-C.png,Local evidence,Pending
+1796467076887,.jsonl,2026-12-05T16:09:26.111206+05:30,AI execution; file modification time,evidence/exploratory/stay-boundaries/1796467076887/session.jsonl,Local evidence,Pending
+1796497235102,.png,2026-12-06T00:30:51.610938+05:30,AI execution; file modification time,evidence/exploratory/guest-inspection/1796497235102/interrupted.png,Local evidence,Pending
+1796497235102,.jsonl,2026-12-06T00:30:54.230259+05:30,AI execution; file modification time,evidence/exploratory/guest-inspection/1796497235102/observations.jsonl,Local evidence,Pending
+keyboard-1796497909216,.json,2026-12-06T00:41:49.220249+05:30,AI execution; file modification time,evidence/exploratory/keyboard-1796497909216/observations.json,Local evidence,Pending
+responsive-1796498062541,.json,2026-12-06T00:44:50.630658+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/chromium-desktop.json,Local evidence,Pending
+responsive-1796498062541,.png,2026-12-06T00:44:50.625815+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/chromium-desktop.png,Local evidence,Pending
+responsive-1796498062541,.json,2026-12-06T00:44:37.778306+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/chromium-phone.json,Local evidence,Pending
+responsive-1796498062541,.png,2026-12-06T00:44:37.775306+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/chromium-phone.png,Local evidence,Pending
+responsive-1796498062541,.json,2026-12-06T00:44:43.849181+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/chromium-tablet.json,Local evidence,Pending
+responsive-1796498062541,.png,2026-12-06T00:44:43.844182+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/chromium-tablet.png,Local evidence,Pending
+responsive-1796498062541,.json,2026-12-06T00:45:20.208855+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/firefox-desktop.json,Local evidence,Pending
+responsive-1796498062541,.png,2026-12-06T00:45:20.204860+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/firefox-desktop.png,Local evidence,Pending
+responsive-1796498062541,.json,2026-12-06T00:45:06.348684+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/firefox-phone.json,Local evidence,Pending
+responsive-1796498062541,.png,2026-12-06T00:45:06.217753+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/firefox-phone.png,Local evidence,Pending
+responsive-1796498062541,.json,2026-12-06T00:45:13.404500+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/firefox-tablet.json,Local evidence,Pending
+responsive-1796498062541,.png,2026-12-06T00:45:13.401498+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/firefox-tablet.png,Local evidence,Pending
+responsive-1796498062541,.json,2026-12-06T00:45:50.652980+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/webkit-desktop.json,Local evidence,Pending
+responsive-1796498062541,.png,2026-12-06T00:45:50.649981+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/webkit-desktop.png,Local evidence,Pending
+responsive-1796498062541,.json,2026-12-06T00:45:36.406300+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/webkit-phone.json,Local evidence,Pending
+responsive-1796498062541,.png,2026-12-06T00:45:36.403103+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/webkit-phone.png,Local evidence,Pending
+responsive-1796498062541,.json,2026-12-06T00:45:43.737004+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/webkit-tablet.json,Local evidence,Pending
+responsive-1796498062541,.png,2026-12-06T00:45:43.734000+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498062541/webkit-tablet.png,Local evidence,Pending
+responsive-1796498146854,.json,2026-12-06T00:46:04.670377+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/chromium-desktop.json,Local evidence,Pending
+responsive-1796498146854,.png,2026-12-06T00:46:04.665380+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/chromium-desktop.png,Local evidence,Pending
+responsive-1796498146854,.json,2026-12-06T00:45:52.947786+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/chromium-phone.json,Local evidence,Pending
+responsive-1796498146854,.png,2026-12-06T00:45:52.943780+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/chromium-phone.png,Local evidence,Pending
+responsive-1796498146854,.json,2026-12-06T00:45:58.789262+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/chromium-tablet.json,Local evidence,Pending
+responsive-1796498146854,.png,2026-12-06T00:45:58.784252+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/chromium-tablet.png,Local evidence,Pending
+responsive-1796498146854,.json,2026-12-06T00:46:37.149937+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/firefox-desktop.json,Local evidence,Pending
+responsive-1796498146854,.png,2026-12-06T00:46:37.146935+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/firefox-desktop.png,Local evidence,Pending
+responsive-1796498146854,.json,2026-12-06T00:46:20.960458+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/firefox-phone.json,Local evidence,Pending
+responsive-1796498146854,.png,2026-12-06T00:46:20.906815+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/firefox-phone.png,Local evidence,Pending
+responsive-1796498146854,.json,2026-12-06T00:46:28.637200+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/firefox-tablet.json,Local evidence,Pending
+responsive-1796498146854,.png,2026-12-06T00:46:28.632643+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/firefox-tablet.png,Local evidence,Pending
+responsive-1796498146854,.json,2026-12-06T00:47:14.625664+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/webkit-desktop.json,Local evidence,Pending
+responsive-1796498146854,.png,2026-12-06T00:47:14.616664+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/webkit-desktop.png,Local evidence,Pending
+responsive-1796498146854,.json,2026-12-06T00:46:57.840615+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/webkit-phone.json,Local evidence,Pending
+responsive-1796498146854,.png,2026-12-06T00:46:57.835614+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/webkit-phone.png,Local evidence,Pending
+responsive-1796498146854,.json,2026-12-06T00:47:07.654007+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/webkit-tablet.json,Local evidence,Pending
+responsive-1796498146854,.png,2026-12-06T00:47:07.648010+05:30,AI execution; file modification time,evidence/exploratory/responsive-1796498146854/webkit-tablet.png,Local evidence,Pending
+SUPPORT,.json,Not recorded in manifest,Saved AI-operated execution; see source file,evidence/PW-01/results.json,Review before public upload,Pending
+SUPPORT,.json,Not recorded in manifest,Saved AI-operated execution; see source file,evidence/PW-01/status.json,Review before public upload,Pending
+SUPPORT,.json,Not recorded in manifest,Saved AI-operated execution; see source file,evidence/SQL-01/progress.json,Review before public upload,Pending
+SUPPORT,.json,Not recorded in manifest,Saved AI-operated execution; see source file,evidence/WEB-01/status.json,Review before public upload,Pending
+EDGE-AUDIT,.md,Not recorded in manifest,Microsoft Edge; saved runner failure context,evidence/automation/edge-audit/failures/guest-TC-26-malformed-email-receives-corrective-feedback-edge/error-context.md,Review before public upload,Pending
+EDGE-AUDIT,.png,Not recorded in manifest,Microsoft Edge; saved runner failure context,evidence/automation/edge-audit/failures/guest-TC-26-malformed-email-receives-corrective-feedback-edge/test-failed-1.png,Review before public upload,Pending
+EDGE-AUDIT,.md,Not recorded in manifest,Microsoft Edge; saved runner failure context,evidence/automation/edge-audit/failures/ui-room-identification-Dou-6522b-room-type-to-screen-readers-edge/error-context.md,Review before public upload,Pending
+EDGE-AUDIT,.png,Not recorded in manifest,Microsoft Edge; saved runner failure context,evidence/automation/edge-audit/failures/ui-room-identification-Dou-6522b-room-type-to-screen-readers-edge/test-failed-1.png,Review before public upload,Pending
+EDGE-NAV,.md,Not recorded in manifest,Microsoft Edge; saved runner failure context,evidence/automation/edge-navigation/failures/ui-guest-navigation-TC-05--4b453--opens-navigates-and-closes-edge/error-context.md,Review before public upload,Pending
+EDGE-NAV,.png,Not recorded in manifest,Microsoft Edge; saved runner failure context,evidence/automation/edge-navigation/failures/ui-guest-navigation-TC-05--4b453--opens-navigates-and-closes-edge/test-failed-1.png,Review before public upload,Pending
+BUG-11,.md,2026-12-06T00:37:13.085+05:30,Microsoft Edge; latest accessibility regression,evidence/automation/final-edge-accessibility/failures/ui-room-identification-Dou-6522b-room-type-to-screen-readers-edge/error-context.md,Review before public upload,Pending
+BUG-11,.png,2026-12-06T00:37:13.085+05:30,Microsoft Edge; latest accessibility regression,evidence/automation/final-edge-accessibility/failures/ui-room-identification-Dou-6522b-room-type-to-screen-readers-edge/test-failed-1.png,Review before public upload,Pending
+BUG-11,.json,2026-12-06T00:37:13.085+05:30,Microsoft Edge; latest accessibility regression,evidence/automation/final-edge-accessibility/results.json,Review before public upload,Pending

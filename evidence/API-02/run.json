@@ -1,0 +1,161 @@
+{
+  "started": "2026-12-05T05:10:14.789Z",
+  "finished": "2026-12-05T05:10:18.397Z",
+  "client": "Newman 6.2.3",
+  "os": "10.0.26300",
+  "device": "Windows desktop",
+  "records": [
+    {
+      "name": "01 Obtain token",
+      "method": "POST",
+      "url": "https://restful-booker.herokuapp.com/auth",
+      "requestBody": "[login fields redacted]",
+      "credential": "none",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "elapsedMs": 808,
+      "response": {
+        "token": "[redacted]"
+      },
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Diagnostic response time under 10 s",
+          "passed": true
+        },
+        {
+          "name": "JSON media type",
+          "passed": true
+        },
+        {
+          "name": "Token issued",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create a zero-total positive-length booking",
+      "method": "POST",
+      "url": "https://restful-booker.herokuapp.com/booking",
+      "requestBody": "{\"firstname\":\"QA60d7e7c0-ea55-4b11-939b-38f57980c41e\",\"lastname\":\"Sample\",\"totalprice\":0,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2027-01-15\",\"checkout\":\"2027-01-17\"},\"additionalneeds\":\"Breakfast\"}",
+      "credential": "none",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "elapsedMs": 212,
+      "response": {
+        "bookingid": 4545,
+        "booking": {
+          "firstname": "QA60d7e7c0-ea55-4b11-939b-38f57980c41e",
+          "lastname": "Sample",
+          "totalprice": 0,
+          "depositpaid": true,
+          "bookingdates": {
+            "checkin": "2027-01-15",
+            "checkout": "2027-01-17"
+          },
+          "additionalneeds": "Breakfast"
+        }
+      },
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Diagnostic response time under 10 s",
+          "passed": true
+        },
+        {
+          "name": "JSON media type",
+          "passed": true
+        },
+        {
+          "name": "Fresh positive numeric booking ID",
+          "passed": true
+        },
+        {
+          "name": "Stored tagged guest",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Read back zero-total booking",
+      "method": "GET",
+      "url": "https://restful-booker.herokuapp.com/booking/4545",
+      "credential": "none",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "elapsedMs": 212,
+      "response": {
+        "firstname": "QA60d7e7c0-ea55-4b11-939b-38f57980c41e",
+        "lastname": "Sample",
+        "totalprice": 0,
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2027-01-15",
+          "checkout": "2027-01-17"
+        },
+        "additionalneeds": "Breakfast"
+      },
+      "assertions": [
+        {
+          "name": "Owned booking with zero total persists",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "06 Delete owned booking",
+      "method": "DELETE",
+      "url": "https://restful-booker.herokuapp.com/booking/4545",
+      "credential": "Cookie (redacted)",
+      "status": 201,
+      "contentType": "text/plain; charset=utf-8",
+      "elapsedMs": 210,
+      "response": "Created",
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Diagnostic response time under 10 s",
+          "passed": true
+        },
+        {
+          "name": "Deletion acknowledged",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "07 Confirm deletion",
+      "method": "GET",
+      "url": "https://restful-booker.herokuapp.com/booking/4545",
+      "credential": "none",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "elapsedMs": 210,
+      "response": "Not Found",
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Diagnostic response time under 10 s",
+          "passed": true
+        },
+        {
+          "name": "Absent resource",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

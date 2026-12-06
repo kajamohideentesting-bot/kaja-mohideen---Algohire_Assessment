@@ -1,0 +1,7 @@
+{"time":"2026-12-05T11:12:31.893+05:30","event":"start","actor":"AI","browser":"158.0.4370.45","os":"10.0.26300","charter":"Guest navigation, field labels and recovery from an interrupted enquiry"}
+{"time":"2026-12-05T11:12:33.640+05:30","case":"Contact field associations","labels":[],"inputs":[]}
+{"time":"2026-12-05T11:12:35.210+05:30","case":"Footer Rooms","href":"#","after":"https://automationintesting.online/#","scroll":2965.60009765625,"targetOffset":-1862}
+{"time":"2026-12-05T11:12:36.285+05:30","case":"Footer Contact","href":"#","after":"https://automationintesting.online/#","scroll":2996.800048828125,"targetOffset":-477.5}
+{"time":"2026-12-05T11:12:37.173+05:30","case":"Verify label associations after reload","labels":[{"label":"Check In","for":"checkin","control":null},{"label":"Check Out","for":"checkout","control":null},{"label":"Name","for":"name","control":"name"},{"label":"Email","for":"email","control":"email"},{"label":"Phone","for":"phone","control":"phone"},{"label":"Subject","for":"subject","control":"subject"},{"label":"Message","for":"message","control":null}]}
+{"time":"2026-12-05T11:12:38.489+05:30","case":"Locally interrupted send","transport":{"errorText":"net::ERR_INTERNET_DISCONNECTED"},"draft":"Synthetic message for local browser interruption.","alerts":["An unexpected error occurred. Please try again later.",""]}
+{"time":"2026-12-05T11:12:40.893+05:30","event":"end"}

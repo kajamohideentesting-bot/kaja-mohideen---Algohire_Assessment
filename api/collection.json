@@ -1,0 +1,914 @@
+{
+  "info": {
+    "name": "Algohire — booking API assessment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run folders in order, one iteration. Each write targets an ID returned by this run. The 10 s time budget is a practice-environment diagnostic threshold, not a contractual SLA."
+  },
+  "item": [
+    {
+      "name": "Standalone API — chained workflow",
+      "item": [
+        {
+          "name": "01 Obtain token",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset('token'); pm.environment.unset('bookingId'); pm.environment.set('tag','QA'+pm.variables.replaceIn('{{$guid}}'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "const t=pm.response.json().token; pm.test('Token issued',()=>pm.expect(t).to.be.a('string').and.not.empty); if(t) pm.environment.set('token',t);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/auth",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "02 Create tagged booking",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset('bookingId'); if (!pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "const d=pm.response.json(); pm.test('Fresh positive numeric booking ID',()=>pm.expect(d.bookingid).to.be.a('number').above(0));",
+                  "pm.test('Stored tagged guest',()=>pm.expect(d.booking.firstname).to.equal(pm.environment.get('tag')));",
+                  "if(d.booking?.firstname===pm.environment.get('tag') && Number.isInteger(d.bookingid)) pm.environment.set('bookingId',d.bookingid);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"{{tag}}\",\n  \"lastname\": \"Sample\",\n  \"totalprice\": 240,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-01-15\",\n    \"checkout\": \"2027-01-17\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+            }
+          }
+        },
+        {
+          "name": "03 Read back complete booking",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "pm.test('Read matches creation payload',()=>pm.expect(pm.response.json()).to.deep.equal({\"firstname\":pm.environment.get('tag'),\"lastname\":\"Sample\",\"totalprice\":240,\"depositpaid\":true,\"bookingdates\":{\"checkin\":\"2027-01-15\",\"checkout\":\"2027-01-17\"},\"additionalneeds\":\"Breakfast\"}));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking/{{bookingId}}"
+          }
+        },
+        {
+          "name": "04 Replace booking",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "pm.test('Replacement price and owner',()=>{const d=pm.response.json();pm.expect(d.totalprice).to.equal(260);pm.expect(d.firstname).to.equal(pm.environment.get('tag'));});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking/{{bookingId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"{{tag}}\",\n  \"lastname\": \"Sample\",\n  \"totalprice\": 260,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-01-15\",\n    \"checkout\": \"2027-01-17\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+            }
+          }
+        },
+        {
+          "name": "05 Patch additional needs",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "pm.test('Patch preserves replacement price',()=>{const d=pm.response.json();pm.expect(d.additionalneeds).to.equal('Late arrival');pm.expect(d.totalprice).to.equal(260);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking/{{bookingId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"additionalneeds\": \"Late arrival\"\n}"
+            }
+          }
+        },
+        {
+          "name": "06 Delete owned booking",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('Deletion acknowledged',()=>pm.expect(pm.response.text()).to.match(/created/i));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking/{{bookingId}}"
+          }
+        },
+        {
+          "name": "07 Confirm deletion",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('Absent resource',()=>pm.expect(pm.response.text()).to.match(/not found/i));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking/{{bookingId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Standalone API — boundary cases",
+      "item": [
+        {
+          "name": "08 Create a zero-night stay",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset('bookingId'); if (!pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "const d=pm.response.json(); pm.test('Fresh positive numeric booking ID',()=>pm.expect(d.bookingid).to.be.a('number').above(0));",
+                  "pm.test('Stored tagged guest',()=>pm.expect(d.booking.firstname).to.equal(pm.environment.get('tag')));",
+                  "if(d.booking?.firstname===pm.environment.get('tag') && Number.isInteger(d.bookingid)) pm.environment.set('bookingId',d.bookingid);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"{{tag}}\",\n  \"lastname\": \"Sample\",\n  \"totalprice\": 240,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-01-15\",\n    \"checkout\": \"2027-01-15\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+            }
+          }
+        },
+        {
+          "name": "09 Read zero-night stay",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "pm.test('Zero nights represented',()=>{const d=pm.response.json().bookingdates;pm.expect(d.checkout).to.equal(d.checkin);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking/{{bookingId}}"
+          }
+        },
+        {
+          "name": "Checkout filter 2027-01-14",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "pm.test('Documented checkout lower bound',()=>pm.expect(pm.response.json().some(r=>r.bookingid===Number(pm.environment.get('bookingId')))).to.equal(true));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking?checkout=2027-01-14"
+          }
+        },
+        {
+          "name": "Checkout filter 2027-01-16",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "pm.test('Documented checkout lower bound',()=>pm.expect(pm.response.json().some(r=>r.bookingid===Number(pm.environment.get('bookingId')))).to.equal(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking?checkout=2027-01-16"
+          }
+        },
+        {
+          "name": "10 Clean up zero-night stay",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('Deletion acknowledged',()=>pm.expect(pm.response.text()).to.match(/created/i));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking/{{bookingId}}"
+          }
+        },
+        {
+          "name": "11 Create a reversed stay",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.unset('bookingId'); if (!pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "const d=pm.response.json(); pm.test('Fresh positive numeric booking ID',()=>pm.expect(d.bookingid).to.be.a('number').above(0));",
+                  "pm.test('Stored tagged guest',()=>pm.expect(d.booking.firstname).to.equal(pm.environment.get('tag')));",
+                  "if(d.booking?.firstname===pm.environment.get('tag') && Number.isInteger(d.bookingid)) pm.environment.set('bookingId',d.bookingid);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstname\": \"{{tag}}\",\n  \"lastname\": \"Sample\",\n  \"totalprice\": 240,\n  \"depositpaid\": true,\n  \"bookingdates\": {\n    \"checkin\": \"2027-01-17\",\n    \"checkout\": \"2027-01-15\"\n  },\n  \"additionalneeds\": \"Breakfast\"\n}"
+            }
+          }
+        },
+        {
+          "name": "12 Read reversed stay",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "pm.test('Persisted reverse order',()=>{const d=pm.response.json().bookingdates;pm.expect(d.checkout<d.checkin).to.equal(true);});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking/{{bookingId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Standalone API — authentication and permissions",
+      "item": [
+        {
+          "name": "13 Missing write credential",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking/{{bookingId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"additionalneeds\": \"Should be refused\"\n}"
+            }
+          }
+        },
+        {
+          "name": "14 Wrong write credential",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token=invalid-demo-token"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking/{{bookingId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"additionalneeds\": \"Should be refused\"\n}"
+            }
+          }
+        },
+        {
+          "name": "15 Wrong login details",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "pm.test('No credential issued',()=>{pm.expect(pm.response.json()).to.have.property('reason');pm.expect(pm.response.json()).not.to.have.property('token');});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/auth",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"invalid-qa-user\",\n  \"password\": \"invalid-demo-value\"\n}"
+            }
+          }
+        },
+        {
+          "name": "16 Basic credentials on owned booking",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "pm.test('Write acknowledged',()=>pm.expect(pm.response.json().additionalneeds).to.equal('Basic method check'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking/{{bookingId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"additionalneeds\": \"Basic method check\"\n}"
+            },
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "{{username}}",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "17 Token on public read",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('JSON media type',()=>pm.expect(pm.response.headers.get('Content-Type')).to.match(/application[/]json/i));",
+                  "pm.test('Own record returned',()=>pm.expect(pm.response.json().firstname).to.equal(pm.environment.get('tag')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking/{{bookingId}}"
+          }
+        },
+        {
+          "name": "18 Clean up reversed stay",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.environment.get('bookingId') || !pm.environment.get('token')) pm.execution.skipRequest();"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('Deletion acknowledged',()=>pm.expect(pm.response.text()).to.match(/created/i));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{token}}"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/booking/{{bookingId}}"
+          }
+        },
+        {
+          "name": "19 Health check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Diagnostic response time under 10 s',()=>pm.expect(pm.response.responseTime).to.be.below(10000));",
+                  "pm.test('Health response',()=>pm.expect(pm.response.text()).to.equal('Created'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{apiBaseUrl}}/ping"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Website API — DevTools replay",
+      "item": [
+        {
+          "name": "20 Replay own website contact request with malformed email",
+          "request": {
+            "method": "POST",
+            "url": "{{webBaseUrl}}/ui-api/message",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"QA Sample\",\n  \"email\": \"qa.example.invalid\",\n  \"phone\": \"00000000000\",\n  \"subject\": \"QA1796446637303\",\n  \"description\": \"Synthetic QA enquiry for assessment comparison.\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Invalid email refused',()=>pm.expect(pm.response.code).to.be.within(400,499));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

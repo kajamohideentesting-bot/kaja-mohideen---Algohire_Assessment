@@ -1,0 +1,12 @@
+node_modules/
+.prep-cache/
+automation/artifacts/
+automation/test-results/
+.env
+.env.local
+internal/recovery/
+__pycache__/
+*.tmp
+*.log
+.env.*
+!.env.example

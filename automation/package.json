@@ -1,0 +1,17 @@
+{
+  "name": "algohire-qa-automation",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "test": "playwright test --project chromium",
+    "report": "playwright show-report artifacts/assessment/html",
+    "check:inputs": "node tools/check-inputs.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "exceljs": "4.4.0",
+    "newman": "6.2.3",
+    "pgsql-parser": "18.4.9",
+    "postman-collection": "5.3.1"
+  }
+}

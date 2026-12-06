@@ -1,0 +1,95 @@
+﻿{
+    "criteria":  {
+                     "P4.5":  [
+                                  "COMPLETE",
+                                  "evidence/WEB-02/comparison.json",
+                                  "Browser enquiry and one-field Newman variation. Valid 200, malformed email 400."
+                              ],
+                     "P4.1":  [
+                                  "COMPLETE",
+                                  "report/api-findings.md",
+                                  "21 standalone requests. Two date-filter contract failures preserved; see evidence/API-01."
+                              ],
+                     "P4.3":  [
+                                  "COMPLETE",
+                                  "report/api-findings.md",
+                                  "21 standalone requests. Two date-filter contract failures preserved; see evidence/API-01."
+                              ],
+                     "P5.1":  [
+                                  "COMPLETE",
+                                  "evidence/SQL-01/results.json",
+                                  "PostgreSQL 16.11, DB Fiddle. Four mandatory result sets."
+                              ],
+                     "P5.3":  [
+                                  "COMPLETE",
+                                  "report/data-audit.md",
+                                  "21 query branches with outputs, possible causes and controls."
+                              ],
+                     "P7.2":  [
+                                  "COMPLETE",
+                                  "report/strategy.md",
+                                  "Report page 8. Smoke, regression, metrics, release and prioritised improvements."
+                              ],
+                     "P7.1":  [
+                                  "COMPLETE",
+                                  "report/strategy.md",
+                                  "Report page 8. Smoke, regression, metrics, release and prioritised improvements."
+                              ],
+                     "P4.2":  [
+                                  "COMPLETE",
+                                  "report/api-findings.md",
+                                  "21 standalone requests. Two date-filter contract failures preserved; see evidence/API-01."
+                              ],
+                     "P5.4":  [
+                                  "COMPLETE",
+                                  "report/bugs.md",
+                                  "Zero-night and reversed dates reproduced in API; BUG-01 is strongest data issue."
+                              ],
+                     "P6.1":  [
+                                  "COMPLETE",
+                                  "report/bugs.md",
+                                  "9 verified reports, including 4 API-related and 5 data findings."
+                              ],
+                     "P2.2":  [
+                                  "PENDING",
+                                  "report/sessions.md",
+                                  "Guest session started by candidate; admin and candidate DevTools session pending."
+                              ],
+                     "FINAL.4":  [
+                                     "PENDING",
+                                     "",
+                                     "Candidate-only publication, access check and submission."
+                                 ],
+                     "FINAL.2":  [
+                                     "PARTIAL",
+                                     "evidence/manifest.csv",
+                                     "Technical evidence indexed. Candidate session evidence and final redaction review pending."
+                                 ],
+                     "P2.3":  [
+                                  "PENDING",
+                                  "report/sessions.md",
+                                  "Actual observations and timings await candidate."
+                              ],
+                     "P5.2":  [
+                                  "COMPLETE",
+                                  "evidence/SQL-01/results.json",
+                                  "PostgreSQL 16.11, DB Fiddle. Four mandatory result sets."
+                              ],
+                     "P4.4":  [
+                                  "COMPLETE",
+                                  "report/api-findings.md",
+                                  "21 standalone requests. Two date-filter contract failures preserved; see evidence/API-01."
+                              ],
+                     "FINAL.3":  [
+                                     "PENDING",
+                                     "report/walkthrough.md",
+                                     "Script ready; actual recording and link pending."
+                                 ],
+                     "FINAL.1":  [
+                                     "PARTIAL",
+                                     "README.md",
+                                     "Report and technical index exist. Candidate video link pending."
+                                 ]
+                 },
+    "summary":  "5 December IST. The [8-page assessment report](report/report.pdf), [Postman findings](report/api-findings.md), [DB Fiddle audit](report/data-audit.md), [nine issue reports](report/bugs.md), [release strategy](report/strategy.md) and [walkthrough script](report/walkthrough.md) are ready for review. Candidate exploratory evidence and recording are outstanding. See the [readiness checklist and provisional 82/105 estimate](report/readiness.md)."
+}

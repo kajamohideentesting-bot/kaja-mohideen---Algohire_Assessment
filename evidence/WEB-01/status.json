@@ -1,0 +1,20 @@
+﻿{
+    "criteria":  {
+                     "P1.3":  [
+                                  "COMPLETE",
+                                  "report/product.md",
+                                  "Written brief complete; PDF assembly tracked separately."
+                              ],
+                     "P1.1":  [
+                                  "COMPLETE",
+                                  "report/product.md",
+                                  "Written brief complete; PDF assembly tracked separately."
+                              ],
+                     "P1.2":  [
+                                  "COMPLETE",
+                                  "report/product.md",
+                                  "Written brief complete; PDF assembly tracked separately."
+                              ]
+                 },
+    "summary":  "5 December IST. Product brief written with three user groups, guest and owner flows, five ranked risks and owner questions. Chromium loaded the homepage with HTTP 200. [Brief](report/product.md) · [Observation](evidence/WEB-01/observation.json) · [Screenshot](evidence/WEB-01/home.png). Candidate guest session requested; start and duration await confirmation."
+}

@@ -1,0 +1,34 @@
+{
+  "id": "chromium-phone",
+  "width": 390,
+  "height": 844,
+  "version": "159.0.8154.6",
+  "time": "2026-12-05T19:15:47.632Z",
+  "crashes": 0,
+  "errors": [],
+  "checks": [
+    {
+      "selector": "nav",
+      "count": 1,
+      "fits": true
+    },
+    {
+      "selector": "#rooms .card",
+      "count": 3,
+      "fits": true
+    },
+    {
+      "selector": "#contact",
+      "count": 1,
+      "fits": true
+    },
+    {
+      "selector": "#description",
+      "count": 1,
+      "fits": true
+    }
+  ],
+  "http": 200,
+  "roomsNavigation": true,
+  "overflow": 0
+}

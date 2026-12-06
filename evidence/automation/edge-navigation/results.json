@@ -1,0 +1,303 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\kaja\\task\\algohire-qa-assessment\\automation\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "guest-navigation.spec.js",
+      "--project=edge"
+    ],
+    "configFile": "D:\\kaja\\task\\algohire-qa-assessment\\automation\\playwright.config.js",
+    "rootDir": "D:/kaja/task/algohire-qa-assessment/automation/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": false,
+    "globalSetup": "D:\\kaja\\task\\algohire-qa-assessment\\automation\\framework\\window.js",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/kaja/task/algohire-qa-assessment/automation/artifacts/edge-navigation/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/kaja/task/algohire-qa-assessment/automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "D:/kaja/task/algohire-qa-assessment/automation/artifacts/edge-navigation/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/kaja/task/algohire-qa-assessment/automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "D:/kaja/task/algohire-qa-assessment/automation/artifacts/edge-navigation/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "D:/kaja/task/algohire-qa-assessment/automation/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\kaja\\task\\algohire-qa-assessment\\automation\\artifacts\\edge-navigation\\results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "edge",
+        "testDir": "D:\\kaja\\task\\algohire-qa-assessment\\automation\\tests",
+        "snapshotDir": "D:\\kaja\\task\\algohire-qa-assessment\\automation\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://automationintesting.online/",
+          "timezoneId": "Asia/Kolkata",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "channel": "msedge",
+          "headless": false
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "D:\\kaja\\task\\algohire-qa-assessment\\automation\\artifacts\\edge-navigation\\html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "D:\\kaja\\task\\algohire-qa-assessment\\automation\\artifacts\\edge-navigation\\results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui\\guest-navigation.spec.js",
+      "file": "ui/guest-navigation.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-10 Back restores the room list",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12877,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:22:34.185Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8d598d4351e2e2686bbf-0cdcca85c2273b6651c7",
+          "file": "ui/guest-navigation.spec.js",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "TC-05 mobile guest menu opens, navigates and closes",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13426,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('navigation').first().getByRole('link', { name: 'Rooms', exact: true })\nExpected: hidden\nReceived: visible\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeHidden\" getByRole('navigation').first().getByRole('link', { name: 'Rooms', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('navigation').first().getByRole('link', { name: 'Rooms', exact: true })\u001b[22m\n\u001b[2m    13 × locator resolved to <a href=\"/#rooms\" class=\"nav-link\">Rooms</a>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('navigation').first().getByRole('link', { name: 'Rooms', exact: true })\nExpected: hidden\nReceived: visible\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeHidden\" getByRole('navigation').first().getByRole('link', { name: 'Rooms', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('navigation').first().getByRole('link', { name: 'Rooms', exact: true })\u001b[22m\n\u001b[2m    13 × locator resolved to <a href=\"/#rooms\" class=\"nav-link\">Rooms</a>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n\n    at D:\\kaja\\task\\algohire-qa-assessment\\automation\\tests\\ui\\guest-navigation.spec.js:22:23",
+                    "location": {
+                      "file": "D:\\kaja\\task\\algohire-qa-assessment\\automation\\tests\\ui\\guest-navigation.spec.js",
+                      "column": 23,
+                      "line": 22
+                    },
+                    "snippet": " \u001b[90m 20 |\u001b[39m   \u001b[36mawait\u001b[39m rooms\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 21 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page)\u001b[33m.\u001b[39mtoHaveURL(\u001b[35m/#rooms$/\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 22 |\u001b[39m   \u001b[36mawait\u001b[39m expect(rooms)\u001b[33m.\u001b[39mtoBeHidden()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 23 |\u001b[39m   \u001b[36mawait\u001b[39m toggle\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 24 |\u001b[39m   \u001b[36mawait\u001b[39m expect(rooms)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 25 |\u001b[39m   \u001b[36mawait\u001b[39m toggle\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\kaja\\task\\algohire-qa-assessment\\automation\\tests\\ui\\guest-navigation.spec.js",
+                        "column": 23,
+                        "line": 22
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeHidden\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('navigation').first().getByRole('link', { name: 'Rooms', exact: true })\nExpected: hidden\nReceived: visible\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeHidden\" getByRole('navigation').first().getByRole('link', { name: 'Rooms', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('navigation').first().getByRole('link', { name: 'Rooms', exact: true })\u001b[22m\n\u001b[2m    13 × locator resolved to <a href=\"/#rooms\" class=\"nav-link\">Rooms</a>\u001b[22m\n\u001b[2m       - unexpected value \"visible\"\u001b[22m\n\n\n  20 |   await rooms.click();\n  21 |   await expect(page).toHaveURL(/#rooms$/);\n> 22 |   await expect(rooms).toBeHidden();\n     |                       ^\n  23 |   await toggle.click();\n  24 |   await expect(rooms).toBeVisible();\n  25 |   await toggle.click();\n    at D:\\kaja\\task\\algohire-qa-assessment\\automation\\tests\\ui\\guest-navigation.spec.js:22:23"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:22:49.839Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "evidence/automation/edge-navigation/failures/ui-guest-navigation-TC-05--4b453--opens-navigates-and-closes-edge/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "evidence/automation/edge-navigation/failures/ui-guest-navigation-TC-05--4b453--opens-navigates-and-closes-edge/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "archiveNote": "Raw trace retained in private original archive, excluded from public copy"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\kaja\\task\\algohire-qa-assessment\\automation\\tests\\ui\\guest-navigation.spec.js",
+                    "column": 23,
+                    "line": 22
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8d598d4351e2e2686bbf-357a1806d94288b0349c",
+          "file": "ui/guest-navigation.spec.js",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "TC-34 cold guest availability readiness",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6145,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T10:23:13.904Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "readiness.json",
+                      "contentType": "application/json",
+                      "body": "eyJlbGFwc2VkTXMiOjQxMDEsImRpYWdub3N0aWNCdWRnZXRNcyI6NTAwMH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8d598d4351e2e2686bbf-1d973a61b743fd5a2716",
+          "file": "ui/guest-navigation.spec.js",
+          "line": 29,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-05T10:22:27.578Z",
+    "duration": 58651.767,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

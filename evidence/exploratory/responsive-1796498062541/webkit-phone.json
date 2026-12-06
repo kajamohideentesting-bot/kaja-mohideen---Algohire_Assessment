@@ -1,0 +1,33 @@
+{
+  "id": "webkit-phone",
+  "width": 390,
+  "height": 844,
+  "version": "27.2",
+  "time": "2026-12-05T19:15:29.720Z",
+  "crashes": 0,
+  "errors": [],
+  "checks": [
+    {
+      "selector": "header",
+      "count": 0,
+      "fits": false
+    },
+    {
+      "selector": "#rooms .card",
+      "count": 3,
+      "fits": true
+    },
+    {
+      "selector": "#contact",
+      "count": 1,
+      "fits": true
+    },
+    {
+      "selector": "#description",
+      "count": 1,
+      "fits": true
+    }
+  ],
+  "http": 200,
+  "overflow": 0
+}

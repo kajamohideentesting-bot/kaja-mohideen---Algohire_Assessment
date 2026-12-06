@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-12-05T04:57:20.828Z",
+  "browser": "159.0.8154.6",
+  "os": "10.0.26300",
+  "device": "Windows desktop 1280x800",
+  "captured": {
+    "method": "POST",
+    "url": "https://automationintesting.online/ui-api/message",
+    "body": "{\"name\":\"QA Sample\",\"email\":\"qa@example.invalid\",\"phone\":\"00000000000\",\"subject\":\"QA1796446637303\",\"description\":\"Synthetic QA enquiry for assessment comparison.\"}"
+  },
+  "uiText": "Thanks for getting in touch QA Sample!",
+  "status": 200,
+  "response": "{\"success\":true}",
+  "variation": {
+    "body": {
+      "name": "QA Sample",
+      "email": "qa.example.invalid",
+      "phone": "00000000000",
+      "subject": "QA1796446637303",
+      "description": "Synthetic QA enquiry for assessment comparison."
+    },
+    "status": 400,
+    "response": "[\"must be a well-formed email address\"]",
+    "assertionFailures": 0
+  }
+}

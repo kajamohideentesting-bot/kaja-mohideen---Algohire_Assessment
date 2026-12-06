@@ -1,0 +1,283 @@
+{
+  "timestamp": "2026-12-05T04:53:14.813Z",
+  "host": "https://www.db-fiddle.com/",
+  "browser": "159.0.8154.6",
+  "os": "10.0.26300",
+  "device": "Desktop 1440x900",
+  "tables": [
+    [
+      [
+        "engine",
+        "reference_now"
+      ],
+      [
+        "PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5), 64-bit",
+        "2026-03-01 00:00:00"
+      ],
+      []
+    ],
+    [
+      [
+        "id",
+        "room_number",
+        "confirmed_count",
+        "booked_value"
+      ],
+      [
+        "1",
+        "101",
+        "2",
+        "17500"
+      ],
+      [
+        "2",
+        "102",
+        "3",
+        "28000"
+      ],
+      [
+        "3",
+        "103",
+        "1",
+        "3800"
+      ],
+      [
+        "4",
+        "201",
+        "2",
+        "40500"
+      ],
+      [
+        "5",
+        "202",
+        "0",
+        "0"
+      ],
+      [
+        "6",
+        "101",
+        "1",
+        "4000"
+      ],
+      [
+        "7",
+        "203",
+        "0",
+        "0"
+      ],
+      []
+    ],
+    [
+      [
+        "id",
+        "firstname",
+        "lastname",
+        "booking_count"
+      ],
+      [
+        "1",
+        "Rahul",
+        "Verma",
+        "2"
+      ],
+      [
+        "2",
+        "Meera",
+        "Nair",
+        "2"
+      ],
+      [
+        "6",
+        "Daniel",
+        "Joseph",
+        "2"
+      ],
+      []
+    ],
+    [
+      [
+        "id",
+        "room_number"
+      ],
+      [
+        "2",
+        "102"
+      ],
+      [
+        "3",
+        "103"
+      ],
+      [
+        "4",
+        "201"
+      ],
+      [
+        "5",
+        "202"
+      ],
+      [
+        "7",
+        "203"
+      ],
+      []
+    ],
+    [
+      [
+        "id",
+        "room_number",
+        "sold_nights",
+        "occupied_nights"
+      ],
+      [
+        "1",
+        "101",
+        "7",
+        "5"
+      ],
+      [
+        "2",
+        "102",
+        "3",
+        "3"
+      ],
+      [
+        "3",
+        "103",
+        "0",
+        "0"
+      ],
+      [
+        "4",
+        "201",
+        "3",
+        "3"
+      ],
+      [
+        "5",
+        "202",
+        "0",
+        "0"
+      ],
+      [
+        "6",
+        "101",
+        "1",
+        "1"
+      ],
+      [
+        "7",
+        "203",
+        "0",
+        "0"
+      ],
+      []
+    ],
+    [
+      [
+        "check_name",
+        "ids"
+      ],
+      [
+        "A01 room number collision",
+        "1,6"
+      ],
+      [
+        "A02 missing or zero rate",
+        "5"
+      ],
+      [
+        "A02 missing or zero rate",
+        "7"
+      ],
+      [
+        "A03 duplicate guest contact",
+        "1,4"
+      ],
+      [
+        "A04 email format",
+        "5"
+      ],
+      [
+        "A05 missing phone (policy)",
+        "3"
+      ],
+      [
+        "A06 invalid stay length",
+        "3"
+      ],
+      [
+        "A06 invalid stay length",
+        "4"
+      ],
+      [
+        "A07 booking missing room",
+        "6"
+      ],
+      [
+        "A08 booking missing guest",
+        "7"
+      ],
+      [
+        "A09 confirmed room overlap",
+        "1,2"
+      ],
+      [
+        "A10 noncanonical status",
+        "8"
+      ],
+      [
+        "A11 booked after departure",
+        "5"
+      ],
+      [
+        "A12 price mismatch (rate policy)",
+        "8"
+      ],
+      [
+        "A13 duplicate captured payment",
+        "2,3"
+      ],
+      [
+        "A14 orphan payment",
+        "7"
+      ],
+      [
+        "A15 orphan message",
+        "3"
+      ],
+      [
+        "A16 capture exceeds booked price",
+        "2"
+      ],
+      [
+        "A16 capture exceeds booked price",
+        "8"
+      ],
+      [
+        "A17 cancelled with retained charge (refund policy)",
+        "9"
+      ],
+      [
+        "A18 paid deposit without captured charge",
+        "11"
+      ],
+      [
+        "A18 paid deposit without captured charge",
+        "7"
+      ],
+      [
+        "A19 payment predates booking",
+        "9"
+      ],
+      [
+        "A20 booking created before guest",
+        "9"
+      ],
+      [
+        "A21 unread at reference instant (service policy)",
+        "2"
+      ],
+      []
+    ]
+  ]
+}

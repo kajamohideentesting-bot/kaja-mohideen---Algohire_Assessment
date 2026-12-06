@@ -1,0 +1,78 @@
+{
+  "time": "2026-12-05T04:47:08.352Z",
+  "browser": "159.0.8154.6",
+  "os": "10.0.26300",
+  "device": "Desktop 1280x800",
+  "requests": [],
+  "status": 200,
+  "headings": [
+    "Welcome to Shady Meadows B&B",
+    "Check Availability & Book Your Stay",
+    "Our Rooms",
+    "Our Location",
+    "Contact Information",
+    "Address",
+    "Phone",
+    "Email",
+    "Getting Here",
+    "Send Us a Message",
+    "Shady Meadows B&B",
+    "Contact Us",
+    "Quick Links"
+  ],
+  "controls": [
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "text": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "name": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "text": "Check Availability"
+    },
+    {
+      "tag": "INPUT",
+      "id": "name",
+      "name": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "email",
+      "name": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "phone",
+      "name": ""
+    },
+    {
+      "tag": "INPUT",
+      "id": "subject",
+      "name": ""
+    },
+    {
+      "tag": "TEXTAREA",
+      "id": "description",
+      "name": ""
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "name": "",
+      "text": "Submit"
+    }
+  ]
+}

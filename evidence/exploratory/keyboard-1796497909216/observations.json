@@ -1,0 +1,42 @@
+{
+  "actor": "AI",
+  "time": "2026-12-05T19:11:49.217Z",
+  "rows": [
+    {
+      "control": "name",
+      "outline": "rgb(33, 37, 41) none 0px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "keyboardFocus": true
+    },
+    {
+      "control": "email",
+      "outline": "rgb(33, 37, 41) none 0px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "keyboardFocus": true
+    },
+    {
+      "control": "phone",
+      "outline": "rgb(33, 37, 41) none 0px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "keyboardFocus": true
+    },
+    {
+      "control": "subject",
+      "outline": "rgb(33, 37, 41) none 0px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "keyboardFocus": true
+    },
+    {
+      "control": "description",
+      "outline": "rgb(33, 37, 41) none 0px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "keyboardFocus": true
+    },
+    {
+      "control": "Submit",
+      "outline": "rgb(255, 255, 255) none 0px",
+      "shadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "keyboardFocus": true
+    }
+  ]
+}

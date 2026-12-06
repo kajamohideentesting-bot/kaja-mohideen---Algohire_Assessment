@@ -1,0 +1,48 @@
+{
+  "url": "https://restful-booker.herokuapp.com/apidoc/index.html",
+  "timestamp": "2026-12-05T04:58:07.324Z",
+  "browser": "159.0.8154.6",
+  "excerpts": [
+    {
+      "endpoint": "api-Auth-CreateToken-1.0.0",
+      "success": "Success 200",
+      "example": "HTTP/1.1 200 OK"
+    },
+    {
+      "endpoint": "api-Booking-GetBookings-1.0.0",
+      "success": "Success 200",
+      "example": "HTTP/1.1 200 OK",
+      "checkout": "Return bookings that have a checkout date greater than or equal to the set checkout date."
+    },
+    {
+      "endpoint": "api-Booking-GetBooking-1.0.0",
+      "success": "Success 200",
+      "example": "HTTP/1.1 200 OK"
+    },
+    {
+      "endpoint": "api-Booking-CreateBooking-1.0.0",
+      "success": "Success 200",
+      "example": "HTTP/1.1 200 OK"
+    },
+    {
+      "endpoint": "api-Booking-UpdateBooking-1.0.0",
+      "success": "Success 200",
+      "example": "HTTP/1.1 200 OK"
+    },
+    {
+      "endpoint": "api-Booking-PartialUpdateBooking-1.0.0",
+      "success": "Success 200",
+      "example": "HTTP/1.1 200 OK"
+    },
+    {
+      "endpoint": "api-Booking-DeleteBooking-1.0.0",
+      "success": "Success 200",
+      "example": "HTTP/1.1 201 Created"
+    },
+    {
+      "endpoint": "api-Ping-Ping-1.0.0",
+      "success": "Success 200",
+      "example": "HTTP/1.1 201 Created"
+    }
+  ]
+}

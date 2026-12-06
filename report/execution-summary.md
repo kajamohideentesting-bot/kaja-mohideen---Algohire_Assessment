@@ -1,0 +1,12 @@
+# Executive summary
+The highest business risk is promising a room twice. In the supplied PostgreSQL fixture two confirmed bookings share two nights in room 1. On the public website, a two-night Single stay correctly quoted £240 including fees, but reversing the dates in the room URL produced a repeatable negative £160 quote. These are independent findings on different systems.
+
+The workbook contains 35 website cases: 22 positive, six negative and seven edge cases. Eight have an automation rank and reason. Case design and execution are tracked separately. The six layer counts are 5 UI, 5 UX, 12 functional, 7 negative/edge, 3 integration and 3 non-functional.
+
+The three required Chromium cases passed. On the reviewed Edge run two required cases passed, one encountered a test locator failure and an additional accessibility regression failed. The locator was corrected using the actual Message field ID. The affected required case then passed independently. The product failure remains open: Double and Suite images identify themselves as Single Room.
+
+Four standalone Newman runs have saved request counts of 19, 21, 5 and 9. One additional website request was replayed with Newman. That gives 55 recorded Newman executions including cleanup and diagnostic reruns. Browser traffic is separate. DB Fiddle returned the PostgreSQL version, all four required result sets and a combined audit result for 21 checks. None of the five new negative-input probes met the expected client-validation response.
+
+The confirmed exploratory work includes AI-operated guest, owner and integration observations and one candidate-reported guest observation. Three qualifying 45–60 minute sessions and the candidate walkthrough are outstanding. No duration was inferred from gaps between runs.
+
+The workbook execution audit credits 15 full passes, 12 partially investigated cases and eight without execution evidence. No fully executed mandatory case has a final failed or blocked classification. This count retains partial failures such as the reversed-date URL. Across all preserved live Playwright runner invocations there were 12 case attempts: 9 passed and 3 failed, including two corrected harness failures and one product regression. The mobile menu did stay open on anchor navigation. After explicit dismissal, the workbook case passed. Browser Back restored inventory and one cold Edge availability readiness check recorded 4101 ms.

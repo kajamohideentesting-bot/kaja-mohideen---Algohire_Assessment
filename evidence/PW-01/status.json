@@ -1,0 +1,25 @@
+﻿{
+    "criteria":  {
+                     "P3.1":  [
+                                  "COMPLETE",
+                                  "test-cases/test-cases.xlsx",
+                                  "Reopened and verified 35 rows and six layer counts."
+                              ],
+                     "P3.2":  [
+                                  "COMPLETE",
+                                  "test-cases/test-cases.xlsx",
+                                  "Eight ranked candidates with reasons."
+                              ],
+                     "BONUS":  [
+                                   "PASSED",
+                                   "evidence/PW-01/results.json",
+                                   "Three deployed-site Chromium tests passed: TC-01, TC-02, TC-26."
+                               ],
+                     "P2.1":  [
+                                  "IN PROGRESS",
+                                  "evidence/SESSION-01",
+                                  "Candidate reports Edge on Windows. Awaiting actual times and first observation."
+                              ]
+                 },
+    "summary":  "5 December IST. [35 website cases](test-cases/test-cases.xlsx) verified with eight ranked candidates. [Three deployed-site Chromium checks](evidence/PW-01/results.json) passed. Candidate is participating in the guest charter; no timed session has been credited."
+}
